@@ -1,0 +1,167 @@
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+/* HEADER */
+header{
+background:green;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+/* NAVBAR */
+nav{
+background:#222;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:yellow;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+padding:20px;
+}
+
+/* CARD */
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+
+img{
+width:100%;
+border-radius:10px;
+}
+
+/* FORM */
+.container{
+padding:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:5px 0;
+}
+
+button{
+padding:10px;
+cursor:pointer;
+background:green;
+color:white;
+border:none;
+border-radius:5px;
+}
+/* DARK MODE */
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark header{
+background:#000;
+}
+
+.dark nav{
+background:#111;
+}
+
+.dark .card{
+background:#1e1e1e;
+color:white;
+}
+
+.dark input{
+background:#333;
+color:white;
+border:none;
+}
+
+.dark button{
+background:#444;
+}
+.menu-btn{
+display:none;
+font-size:20px;
+background:none;
+color:white;
+border:none;
+}
+
+@media(max-width:600px){
+
+nav{
+display:none;
+flex-direction:column;
+background:#222;
+}
+
+nav a{
+display:block;
+padding:10px;
+}
+
+.menu-btn{
+display:block;
+position:absolute;
+right:10px;
+top:15px;
+}
+
+.show{
+display:flex;
+}
+
+}
+/* MOBILE MENU */
+.menu-btn{
+display:none;
+font-size:20px;
+background:none;
+color:white;
+border:none;
+}
+
+@media(max-width:600px){
+
+nav{
+display:none;
+flex-direction:column;
+background:#222;
+}
+
+nav a{
+display:block;
+padding:10px;
+}
+
+.menu-btn{
+display:block;
+position:absolute;
+right:10px;
+top:15px;
+}
+
+.show{
+display:flex;
+}
+
+}
