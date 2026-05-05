@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+
+</head>
+<link rel="stylesheet" href="style.css">
+
+<header>
+    <button onclick="toggleDark()">🌙 Dark Mode</button>
+<h2>Login</h2>
+<header>
+<h1>📰 JADO NEWS</h1>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<nav id="nav">
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="admin.html">Admin</a>
+</nav>
+</header>
+<body>
+
+<div class="box">
+<h2>Admin Login</h2>
+
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+// LOAD SAVED MODE
+if(localStorage.getItem("dark") === "on"){
+document.body.classList.add("dark");
+}
+
+// TOGGLE FUNCTION
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+if(document.body.classList.contains("dark")){
+localStorage.setItem("dark","on");
+}else{
+localStorage.setItem("dark","off");
+}
+
+}
+async function login(){
+
+let username = document.getElementById("username").value;
+let password = document.getElementById("password").value;
+
+let res = await fetch("http://localhost:5000/api/login",{
+method:"POST",
+headers:{ "Content-Type":"application/json" },
+body:JSON.stringify({username,password})
+});
+
+let data = await res.json();
+
+if(data.token){
+localStorage.setItem("token",data.token);
+alert("Login success");
+window.location.href="admin.html";
+}else{
+alert(data.error);
+}
+
+}
+
+</script>
+
+</body>
+</html>
